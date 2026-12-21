@@ -1,0 +1,113 @@
+name: Import verified website
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/import-site.yml']
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - name: Copy the approved static release and verify every SHA-256
+        env:
+          SOURCE: https://seshadri-tech-solutions.saikrishna311002.chatgpt.site
+        run: |
+          set -euo pipefail
+          test ! -e docs
+          mkdir docs
+          cd docs
+          cat > "$RUNNER_TEMP/files.sha256" <<'MANIFEST'
+          a933ab2d12d85a02744a2988353b139bd5bff69186e55616305fc27722372f6c  app.js
+          046ee27d8bddc6b6ee08eee53c96dbf3ec1f6df561644e018507dd8ffcb11d31  assets/Barlow-LICENSE.txt
+          1e7290b35280a048667bbf0ebabac1c7fd52a75300e8b2946ac165715997f2bc  assets/Lucide-LICENSE.txt
+          d0283623ef57e722fd0eb688a8041589670c608ab780cd3612d06ba6f153d3fd  assets/Plex-LICENSE.txt
+          bfe119ea4fd413f5f7ca3fcd63adb0c4a073ed39daa2fe7d3e6b769e21272601  assets/Three-LICENSE.txt
+          5da88dbc72f5451ce83ef74d85d9a2fe0763b1283d9af2c5781d004fb6e29907  assets/amf.webp
+          14403b76d11a6a574dbef1967be54dfde2accbddbc69d7515d888ea93c25137c  assets/apfc.webp
+          3787a5a419171630e6890cfa47c4da067474d005cd0ff8dc11ec090fdc3ee2b8  assets/barlow.woff2
+          83d78831ec96aef29d0a24d44e73dacb142658de35be89b7cc1d3c920995dcd1  assets/cable-trays.jpg
+          5b2b6f0bc9de79b2db7752e6499e3a2c5baa9c9fb73e79dcd10a19b69a08df8c  assets/control-panels.jpg
+          231ca4d3e194bd8ee34be86335ef4103404f4581f6c4419e0453230b9233b2c5  assets/distribution.jpg
+          c5bf8158dbf41fa2a1666a2ce42b95fb3460fdc83a14a58932d14906b30f7714  assets/full-logo.webp
+          c7fc2554bb54111e764b9e0d4f79d6843f7a0697b888b72ce68dc5a5293e1998  assets/hall.webp
+          9ec9bf266bfefe9bba0db29cbace146df82769854e9a85b2fcf68e69bf080709  assets/ht.webp
+          f0b662f1399dccece1e2a77a04acc6339903163d112655d7fc2a62d11cd140d8  assets/lt.webp
+          e7c56a8118b47cbb9c3bf1b4ff279fb8c9f26c6803f194bf94a168fe2491dfb0  assets/mark.webp
+          cef298f866adc3e70c5af0637ddb4799d8c287a7426b86eb09dc2a261037135d  assets/mcc.webp
+          3e945088865a60f1b84d55a2a963461864d7b1de86b7fe553ef0255a56bafa3c  assets/network/0.webp
+          149564b511032a4cca8bdefe2c15622fa7bfd2f325d8ed36b91a17984507fd9c  assets/network/1.webp
+          5799ec7e2b7a8b9edc0bc31fb11146d9c9b2144462f0628a83a39d7337b9cda8  assets/network/10.webp
+          f406452ed132bd3648bed11c71ed6e6b45fe5d0ce05d1b87900bac6c341c1d53  assets/network/11.webp
+          7df56be0c4202d9f5b834ce66aafb7d0542825439859ec4c1107257b633187dd  assets/network/12.webp
+          5a4bfba5055f419cc5987b49f979f749f591dcc77a6dfe43d288c2029d31e02e  assets/network/13.webp
+          f5bf029572ddfd5a2e7c1156962fce46e19048e197a2c3c8758f770a4d56f90b  assets/network/14.webp
+          7a3fcb5e9ca964e8cd74960573053fe440706cb9c386ad8a286380a98a28f21f  assets/network/15.webp
+          7dc21405661143bc077f0aa11774bd99625fed7841c6aa3291ff3881bc74b3ad  assets/network/16.webp
+          10676b1c9534c85ccea90098baa4e57f83860e299588ee45ebc497640b0f4f9c  assets/network/17.webp
+          b21f3e83597a002d214d364ad292d137e893697d5643ed18584a0b464868e536  assets/network/18.webp
+          d5357f3b76c43f924861b2d880321f0919d3c7d642ff0785d11fe0d839481866  assets/network/19.webp
+          ca6fc64fc371ce1f6db57f08abf09b4c9c9c66f4f350d36e423fa8c2b3f22c23  assets/network/2.webp
+          afe0bb96ae0f749b69995cd8b995071fe1ad440617ba882d2feb01cb2e26aa94  assets/network/20.webp
+          d3d11146a33e24b0158b5f21afe776253c17c7e28d935dd2a5bca05c02fd8fb1  assets/network/21.webp
+          2026161799c651cef8798330769de75dabd2b41a1733d1f72db648a13600d782  assets/network/22.webp
+          370c5326ecf66679fdb4658b46d332868ab9170aa2b208c1131af18ffced8b8f  assets/network/23.webp
+          8719d9197cc65d9cc822a1aaac25a46030c3cfe04229766f17d49997fd9cd052  assets/network/24.webp
+          528e7cce201e04f2bc843e7460ee4e010bb1077cd6ad302f706ba754e49a0d78  assets/network/25.webp
+          b2c5187f7ddb6cd5466bcc7b7ee2660ca7f102a0f1acc4a358a5ecb44ea3d104  assets/network/26.webp
+          de360abfc187eb0f0eccbc7a88823895919cdf4a02fb261aae352b3d44568ce2  assets/network/27.webp
+          2c6f7774234c0b364dc5d455a88d165e50c1bb1eb02f1bab7289bb9020cac513  assets/network/28.webp
+          eca9905bffd4c5b7370473ad69fc3615d2f957c6d43e2c34d7828b7dedbdd5a4  assets/network/29.webp
+          5f3d72f54d08ce14cf2a2ccf14a964db67d3008b0df6e783b6844d4d90b7f312  assets/network/3.webp
+          cf0ba9b588262c5fed2738ef90c0e8a598be9e8871b93e965b8d0c554712e308  assets/network/30.webp
+          d64f0e3297d4738da3af3defe9f99d72cbeb8f554b400473d2c0e76ffd878016  assets/network/31.webp
+          bbd821b8e6f86a0641ebf81b7bc2778c5719bfa116f84ca736aeafb0fd88dc3c  assets/network/32.webp
+          676d7b8cb359b13cf3c668b6db910ce536679747285ae03c2f6b21725a956bc4  assets/network/33.webp
+          8061576954e2ffe9d1201561668b4d49127085de89f9ee0a7235321dc61e480d  assets/network/34.webp
+          0c3fb623dc1e62ca86838a7c44c9cc0ee1bad8a0da54a7f2f33ab95e42bfd28b  assets/network/35.webp
+          065b68d4d4e9f979183a7ab9c5743baf58fc5ec2f0ab290505969a8e30ac49e6  assets/network/36.webp
+          9584ade0df2b00acf61643e5f87b857804fdc902d84e85e563a853a24dc26f56  assets/network/4.webp
+          0e6270dcfaac50896a9ec4fd02096db942dcf24dddcb65de5331bd268c6d384e  assets/network/5.webp
+          892a46261fd3884a72982ff7f1dd671f094474c37d424e39804a22a56bd01840  assets/network/6.webp
+          425e70d80831d523aae67be1151979177148d4e20d6bd2ad8e9c43496335018f  assets/network/7.webp
+          1e79f3b6fb0963b1cceba2b7867e48284387faa61237c4653b702e2c0f0aa9ac  assets/network/8.webp
+          26bf617f97d99ae3e76519ea03cd0e377acf489afd04dfcff5afb2d5688d8428  assets/network/9.webp
+          e0c5dc1ea3522f8c177be625a87d0d80c4eeafc723ccb029aff84b26496d0bab  assets/network/routes.json
+          cc5864872d0639a361692e2e25ce592328f6867a484f121ff5fc1b5e99298429  assets/network/scene.bin
+          a3ede9efb395f8e52630cd79cfa4bca5b0edad2cda56c744b6bdd2185463d5f6  assets/pcc.webp
+          e2291e842cf5af167122a22881a740c7f2dda7716f1e8cd76680264f4a859470  assets/plex.woff2
+          7680f602949bfc4a022d194f4bd29d947e824e31c449bd93209fbb4c062617ed  assets/pole-transformer.jpg
+          ee1ab2b4655901dfbd1450703e1a5818a7ca38cb8ef8bb87e9f09dfe1316e2f2  assets/ranipet.webp
+          8f5f2318a26d2106bbb96662c41ec627fc9d1f8ee5ff39ca0e5fffd92819cee5  assets/side.webp
+          b576e706d65334b95c8754a4e198d38edf76519aef30ee5367073b4ed7d5b83e  assets/switchgear.jpg
+          f149c5bc5e25a8840cd8fab29e1f5e4f2b439e9040304a80589911be4bf2f895  assets/transformer.jpg
+          bb9a17c038fa9960c8a0a041dab04a41160383000ecedfc6c359efe66d2004e9  assets/vfd.webp
+          458bcd0b3713e51e27caf1feb49b2d90c9b2f0fcacc6e002399c9a39e0b6d323  ht-works.html
+          8581fecc05bab970fd0e7ed780dfc2059c52b3b89dfdfe326dc3850179f1f7ff  index.html
+          10b7000f7ee697f251c9e545406d9118e5fd155e344ff1d14694aaa983e2b807  installation.js
+          6b14c07a5f8effbb35ae8e8c3d76088eb0569634219b9dda9d87a3022dee8209  lt-works.html
+          2c7c6e6b2ca5be4cbe965b1b8ca0b6bea4c12bc1136d687237a107d91c8b44be  panel-boards.html
+          f3c91fc7ae4436d0bafdbdd94852882bc745b1f7725907288d1a65fecf617ca4  panels.js
+          cc4754f1109e3c6f34854e71bf1a949a6be1b0218aa48962817ddb3fc9fb4916  service.js
+          0613f7acd7d9d6264b1891d4ec53e25e9bece30fee61d6a9f6c3a3eff036c50b  services.html
+          c15c272080db3861405d94ef442659f6c2d8bb62ae7b35fff2ae9e548b22fe7c  style.css
+          60fff8310c43fc36a02d1941610a700953d4c828733afbe1fb997edef94cc7a9  substations.html
+          MANIFEST
+          fetch() {
+            local path="$1"
+            mkdir -p "$(dirname "$path")"
+            curl --proto '=https' --proto-redir '=https' --max-redirs 3 --compressed --fail --silent --show-error --location --retry 2 --max-time 30 "$SOURCE/$path" -o "$path" || { echo "Failed to fetch $path"; return 1; }
+          }
+          export -f fetch
+          awk '{print $2}' "$RUNNER_TEMP/files.sha256" | xargs -n 1 -P 5 bash -c 'fetch "$1"' _
+          sha256sum -c "$RUNNER_TEMP/files.sha256"
+          touch .nojekyll
+      - name: Publish verified files to the docs directory
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add docs
+          git commit -m 'Add Seshadri Tech Solutions website and 3D assets'
+          git push origin HEAD:main
